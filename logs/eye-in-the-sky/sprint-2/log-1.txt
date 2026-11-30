@@ -1,0 +1,7 @@
+title: [Placeholder] Sprint 2 log title
+date: [date]
+photo: photo-1.svg | [Placeholder] What is in this photo?
+
+[Placeholder] What did you work on during this sprint?
+
+[Placeholder] What did you learn, and what comes next?
