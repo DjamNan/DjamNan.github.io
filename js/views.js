@@ -96,7 +96,7 @@ const Views = (() => {
     function project(item, sprint) {
         const blocks = item.sections.map((section) => ({
             title: section.title,
-            content: section.list ? bullets(section.list) : section.text.map((text) => el("p", null, copy(text)))
+            content: section.list ? bullets(section.list) : Media.blocks(section.text.flatMap((item) => [...item.split("\n"), ""]))
         }));
 
         if (item.gallery && item.gallery.length) {

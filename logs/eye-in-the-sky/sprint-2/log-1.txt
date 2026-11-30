@@ -1,7 +1,109 @@
-title: [Placeholder] Sprint 2 log title
-date: [date]
-photo: photo-1.svg | [Placeholder] What is in this photo?
+title: DevLog Sprint 2
 
-[Placeholder] What did you work on during this sprint?
+Deze tweede sprint stond voornamelijk in het teken van het verder ontwikkelen van het camerasysteem voor het project Eye in the Sky. 
+Waar ik in de vorige sprint voornamelijk onderzoek heb gedaan naar de mogelijkheden van objectdetectie, heb ik deze sprint gewerkt aan een concretere toepassing hiervan. 
+Het doel was om een systeem te ontwikkelen dat niet alleen personen kan detecteren, maar ook individuele personen kan volgen en hun bewegingen kan registreren.
+Voor de presentatie tijdens Society 5.0 heb ik hiervoor een concept bedacht waarbij bezoekers ongemerkt een ballon op zich bevestigd krijgen. 
+Door deze ballonnen vanuit de blimp te detecteren en te volgen, kunnen we laten zien hoe mensen gevolgd kunnen worden zonder dat zij zich hiervan bewust zijn.
 
-[Placeholder] What did you learn, and what comes next?
+## Objectdetectie met een aangepaste dataset
+In de vorige sprint heb ik geëxperimenteerd met YOLO om personen te detecteren. Voor de toepassing tijdens Society 5.0 was het echter noodzakelijk om een ander object 
+te herkennen, namelijk ballonnen.
+Om dit mogelijk te maken heb ik gebruikgemaakt van de Objects365-dataset. 
+Deze dataset bevat onder andere afbeeldingen van ballonnen en biedt daarmee een basis voor het herkennen van dit object. 
+Hierdoor kon ik mijn bestaande implementatie van YOLO uitbreiden naar een toepassing die geschikt is voor ons nieuwe concept.
+photo: BallonInKamer.png | Objectdetectie op ballonnen in een kamer
+
+## Objecttracking met Deep OC-SORT
+Naast het detecteren van ballonnen moest het systeem ook in staat zijn om individuele ballonnen over meerdere frames te volgen. 
+Hiervoor heb ik de Deep OC-SORT-tracker geïmplementeerd.
+
+Tijdens het testen bleek dat de standaardconfiguratie niet optimaal aansloot op onze toepassing. 
+De ballonnen kunnen zich namelijk op verschillende afstanden van de camera bevinden. 
+Daarom heb ik de configuratie van de tracker handmatig aangepast om deze beter op onze situatie af te stemmen.
+
+Een belangrijk onderdeel hiervan was het identificeren van individuele ballonnen. In plaats van gebruik te maken van Re-Identification (ReID), 
+heb ik ervoor gekozen om een eigen identificatiemethode te ontwikkelen op basis van kleur.
+
+Hiervoor heb ik vooraf verschillende kleurankers ingesteld. Een vaste kleurwaarde bleek namelijk niet betrouwbaar genoeg, omdat schaduwen en gekleurde verlichting 
+de gemeten kleur van een ballon kunnen beïnvloeden. Het systeem meet daarom de kleur van een ballon en vergelijkt deze met de ingestelde kleurankers. 
+Vervolgens wordt de dichtstbijzijnde kleuranchor gebruikt om de ballon een kleur-ID toe te kennen. 
+Hierdoor kan het systeem onderscheid maken tussen verschillende ballonnen, ook wanneer de gemeten kleur enigszins afwijkt.
+
+## Registreren van bewegingsgegevens
+Om de bewegingen van de gevolgde ballonnen inzichtelijk te maken, heb ik een systeem ontwikkeld dat periodiek de positie van iedere ballon registreert.
+
+De gemeten posities worden opgeslagen in een JSON-bestand. Wanneer er meerdere meetpunten beschikbaar zijn, worden deze met elkaar verbonden door middel van een lijn. 
+Hierdoor ontstaat een visuele weergave van de afgelegde route van een ballon.
+
+De opgeslagen gegevens bieden daarnaast mogelijkheden voor verdere verwerking. Zo kunnen de meetpunten worden gebruikt om een trackingweergave of heatmap te genereren. 
+Hoewel de gegevensregistratie en opslag deze sprint zijn gerealiseerd, is de verdere verwerking hiervan nog niet volledig afgerond. 
+Dit vormt een mogelijk vervolg voor de volgende sprint.
+photo: DashboardSociety.jpg | Dashboard op het Society 5.0 evenement
+
+## Dashboard
+Naast het camerasysteem heb ik gewerkt aan een dashboard waarop informatie over de metingen inzichtelijk wordt gemaakt. 
+Het dashboard biedt daarnaast de mogelijkheid om een meting te resetten.
+Hierdoor is het systeem niet uitsluitend afhankelijk van de camerabeelden, maar is er ook een interface waarmee de werking van het systeem tijdens een demonstratie 
+gecontroleerd kan worden.
+
+
+
+
+## Presentatie tijdens Society 5.0
+Het ontwikkelde prototype hebben we tijdens Society 5.0 gepresenteerd. Hierbij wilden we bezoekers laten ervaren hoe het is om ongemerkt gevolgd te worden door middel 
+van de ballonnen en het camerasysteem. 
+
+Tijdens de presentatie liepen we tegen technische problemen aan met de verbinding tussen onze ESP32-camera en de laptop. 
+Hierdoor was het camerabeeld niet betrouwbaar genoeg om het geautomatiseerde systeem goed te demonstreren.
+
+We hebben hierop ingespeeld door het volgen van bezoekers handmatig uit te voeren. Ondanks de technische problemen konden we hierdoor alsnog het concept demonstreren.
+
+Tijdens de presentatie hebben we verschillende reacties van bezoekers ontvangen. Een opvallende reactie was dat mensen het gevolgd worden door een camera enger 
+vonden dan het gevolgd worden door een persoon. Dit kwam voornamelijk doordat je niet kunt zien wie er achter de camera zit en wat deze persoon met de beelden doet. 
+Daarnaast bleek dat bezoekers niet snel doorhadden dat ze daadwerkelijk gevolgd werden.
+
+Een belangrijk resultaat was dat we met ons prototype daadwerkelijk invloed konden uitoefenen op het gedrag van bezoekers. 
+Hiermee hebben we niet alleen het technische concept kunnen demonstreren, maar ook aangetoond dat de achterliggende gedachte van het project in de praktijk werkt. 
+Dit beschouw ik als een geslaagde Proof of Concept.
+photo: UitlegSociety.jpg | Presentatie bij onze stand op Society 5.0
+
+## Complimenten en verbeterpunten
+### Wat ging goed?
+duidelijke concrete punten voor de volgende sprint.
+goed zelf taken opgepakt, ingespeeld op sterke punten.
+### Wat kan beter?
+geen verbeterpunten van mijn groepje gekregen.
+
+## Onderbouwing leeruitkomst PL
+Deze sprint heb ik meer verantwoordelijkheid genomen voor mijn eigen leerproces en de technische invulling van het project. Waar ik in de vorige sprint voornamelijk bezig 
+was met onderzoek naar objectdetectie, heb ik deze sprint zelfstandig keuzes gemaakt over de verdere ontwikkeling van het systeem. 
+Zo heb ik onderzoek gedaan naar verschillende mogelijkheden voor objecttracking en uiteindelijk gekozen voor Deep OC-SORT. Toen de standaardconfiguratie niet 
+goed aansloot op onze toepassing, heb ik deze handmatig aangepast. Ook heb ik een eigen identificatiemethode ontwikkeld waarbij ballonnen op basis van vooraf ingestelde 
+kleurankers een kleur-ID krijgen. Hierbij heb ik rekening gehouden met de invloed van schaduwen en gekleurde verlichting op de gemeten kleur. 
+Dit heeft mij geleerd om niet alleen bestaande technieken toe te passen, maar ook kritisch te kijken naar de beperkingen ervan en oplossingen te bedenken die 
+beter aansluiten op mijn eigen situatie.
+
+Daarnaast heb ik initiatief genomen door zelf het concept voor Society 5.0 te bedenken en dit technisch uit te werken. Tijdens de presentatie bleek de verbinding 
+tussen de camera en laptop niet betrouwbaar genoeg. In plaats van de demonstratie hierdoor te laten mislukken, hebben we als team een alternatief bedacht waarbij we 
+bezoekers handmatig volgden. Hierdoor konden we alsnog het concept demonstreren en waardevolle reacties verzamelen. Dit heeft mij laten inzien dat ik bij toekomstige 
+projecten meer aandacht moet besteden aan het testen van de volledige technische keten en het voorbereiden van alternatieve oplossingen. Voor de volgende sprint wil ik 
+daarom niet alleen aandacht besteden aan de verdere ontwikkeling van het systeem, maar ook aan de betrouwbaarheid en integratie van de verschillende onderdelen.
+
+## Onderbouwing leeruitkomst O&R
+Deze sprint heb ik de resultaten uit mijn eerdere onderzoek gebruikt als uitgangspunt voor het ontwerpen en realiseren van een werkend prototype. 
+Voor de objectdetectie heb ik gebruikgemaakt van de Objects365-dataset en voor het volgen van individuele ballonnen heb ik Deep OC-SORT geïmplementeerd. 
+Hierbij heb ik bewust gekozen voor een eigen identificatiemethode op basis van kleurankers in plaats van Re-Identification. Een vaste kleurwaarde bleek namelijk niet 
+betrouwbaar genoeg door invloeden van schaduwen en gekleurde verlichting. Door de gemeten kleur te vergelijken met vooraf ingestelde kleurankers kan het systeem alsnog 
+onderscheid maken tussen verschillende ballonnen. Hiermee heb ik bestaande technieken aangepast aan de specifieke omstandigheden van ons project.
+
+Tijdens de ontwikkeling heb ik ook rekening gehouden met de bredere impact van het systeem. Tijdens Society 5.0 hebben we bezoekers gevolgd zonder dat zij hiervan op 
+de hoogte waren. Uit de reacties bleek dat mensen het volgen door een camera enger vonden dan het volgen door een persoon. Dit kwam voornamelijk doordat niet zichtbaar is 
+wie er achter de camera zit en wat er met de verzamelde informatie gebeurt. Daarnaast hadden bezoekers niet snel door dat ze daadwerkelijk gevolgd werden. 
+Dit sluit aan bij het doel van ons project, namelijk bewustzijn creëren over de mogelijkheden en gevolgen van technologie die mensen ongemerkt kan volgen.
+
+De presentatie heeft ons bovendien de mogelijkheid gegeven om de werking van ons prototype in de praktijk te valideren. We hebben niet alleen kunnen aantonen dat 
+het concept technisch uitvoerbaar is, maar ook dat het daadwerkelijk invloed kan hebben op het gedrag van bezoekers. Dat bezoekers hun gedrag aanpasten door ons 
+prototype, beschouw ik als een belangrijk resultaat en een geslaagde Proof of Concept. Tegelijkertijd hebben de technische problemen met de cameraverbinding laten zien dat 
+de betrouwbaarheid van het systeem nog verbeterd moet worden. Voor de volgende sprint wil ik het gebouwde detectiesysteem omzetten naar het detecteren van personen, zodat het 
+prototype niet alleen het concept aantoont, maar ook meer richting ons eindproduct toe gaat.

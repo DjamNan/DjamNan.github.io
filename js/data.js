@@ -8,7 +8,7 @@ window.PORTFOLIO = {
 
     facts: [
         ["Education", "HBO-ICT, Game Development @ Hogeschool van Amsterdam"],
-        ["Employed at", "The Landrovers"],
+        //["Employed at", "The Landrovers"],
         ["Based in", "Utrecht"],
         ["Status", "Available for opportunities"]
     ],
@@ -22,7 +22,7 @@ window.PORTFOLIO = {
     ],
 
     skillGroups: [
-        { title: "Frameworks & tools", items: ["React", "Node.js", "Git", "PostgreSQL"] },
+        { title: "Frameworks & tools", items: ["React", "Node.js", "Git", "PostgreSQL", "YOLO - Ultralytics"] },
         { title: "Other", items: ["UI / UX Design", "Agile / Scrum", "RESTful APIs", "Blender / 3D Modelling"] }
     ],
 
@@ -103,7 +103,11 @@ window.PORTFOLIO = {
             sections: [
                 {
                     title: "Overview",
-                    text: ["[Placeholder] What is Eye in the Sky, who is it for and what does a user experience?"]
+                    text: [
+                        "[Placeholder] What is Eye in the Sky, who is it for and what does a user experience?",
+                        "photo: images/eye-in-the-sky/placeholder.svg | [Placeholder] A photo between two paragraphs",
+                        "[Placeholder] The text continues after the photo."
+                    ]
                 },
                 {
                     title: "My role",
@@ -126,7 +130,7 @@ window.PORTFOLIO = {
             sprints: [
                 { id: "sprint-1", name: "Sprint 1", logs: ["log-1.txt"] },
                 { id: "sprint-2", name: "Sprint 2", logs: ["log-1.txt"] },
-                { id: "sprint-3", name: "Sprint 3", logs: [] }
+                { id: "sprint-3", name: "Sprint 3", logs: ["log-1.txt"] },
             ]
         }
     ]

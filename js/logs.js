@@ -1,50 +1,29 @@
 const Logs = (() => {
     function parse(raw) {
-        const lines = raw.replace(/^﻿/, "").replace(/\r/g, "").split("\n");
-        const log = { title: "", date: "", photos: [], paragraphs: [] };
+        const lines = raw.trimStart().replace(/\r/g, "").split("\n");
+        const log = { title: "", date: "", body: [] };
         let start = 0;
 
         while (start < lines.length) {
-            const match = lines[start].match(/^(title|date|photo)\s*:\s*(.*)$/i);
+            const match = lines[start].match(/^(title|date)\s*:\s*(.*)$/i);
             if (!match) {
                 break;
             }
 
-            const key = match[1].toLowerCase();
-            const value = match[2].trim();
-
-            if (key === "photo") {
-                const [file, ...rest] = value.split("|");
-                if (file.trim()) {
-                    log.photos.push({ file: file.trim(), caption: rest.join("|").trim() });
-                }
-            } else {
-                log[key] = value;
-            }
-
+            log[match[1].toLowerCase()] = match[2].trim();
             start += 1;
         }
 
-        log.paragraphs = lines.slice(start).join("\n").split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean);
+        log.body = lines.slice(start);
 
         return log;
     }
 
     function renderLog(log, folder) {
         return el("article", { class: "log" },
-            el("h3", null, copy(log.title || "Untitled log")),
+            log.title && Media.heading(1, log.title),
             log.date && el("time", null, log.date),
-            log.paragraphs.map((text) => el("p", null, copy(text))),
-            log.photos.map((photo) => {
-                const source = `${folder}/${photo.file}`;
-                const image = el("img", { src: source, alt: photo.caption || log.title, loading: "lazy" });
-
-                image.addEventListener("error", () => {
-                    image.replaceWith(el("div", { class: "missing" }, `Photo not found: ${source}`));
-                });
-
-                return el("figure", null, image, photo.caption && el("figcaption", null, copy(photo.caption)));
-            })
+            Media.blocks(log.body, folder)
         );
     }
 

@@ -1,7 +1,67 @@
-title: [Placeholder] Sprint 1 log title
-date: [date]
-photo: photo-1.svg | [Placeholder] What is in this photo?
+title: DevLog Sprint 1
+Deze eerste sprint stond in het teken van oriëntatie en kennismaking met zowel het team als de opdrachtgever. 
+Met dank aan de flexibiliteit van de opdrachtgever hadden we al vrij snel een eerste gesprek kunnen inplannen, waardoor we ons project duidelijk konden afbakenen.
 
-[Placeholder] What did you work on during this sprint?
+Het project ‘Eye in the Sky’ vereist een camerasysteem dat door middel van objectdetectie een persoon kan volgen en hinderen. 
+Mijn taak binnen deze eerste sprint had volledig te maken met de eerste stappen binnen dit onderwerp.
 
-[Placeholder] What did you learn, and what comes next?
+## Vooronderzoek camerakwaliteit
+Allereerst ben ik begonnen met een vooronderzoek. Het doel van dit onderzoek was om een beeld te schetsen wat de kwaliteit was die nodig was voor het detecteren van 
+personen vanaf een hoogte van ongeveer 25 meter. Om dit te bereiken heb ik objectdetectie gebruikt op meerdere afbeeldingen:
+photo: Detection.png | AI gegenereerde afbeelding van een atrium op ongeveer 25 meter hoogte.
+photo: DetectionZoomed.png | Ingezoomde foto met objectdetectie.
+
+De conclusie van dit onderzoek is dat het detecteren van personen geen taak is waarbij een camera van hoge kwaliteit nodig is. 
+Dit is een cruciaal detail omdat wij bij ons project rekening moeten houden met een gewichtslimiet. Hierdoor kan gekozen worden voor de camera met de beste kwaliteit, 
+maar moet er een balans zijn tussen kwaliteit en gewicht.
+
+
+## Analyse discriminatie in technologie
+Als onderdeel van het hoorcollege over dark values moest ik een analyse schrijven over een dark value die relevant is binnen mijn project. 
+Ik heb gekozen voor discriminatie, omdat ik een overkoepeld thema zag bij de documentaire ‘Code Bias’ en mijn project. 
+Bij beide gevallen hebben huidskleur, haarkleur, kleding en/of hoofddeksel invloed op de werking van de technologie.
+
+De conclusie die ik uit deze analyse heb gehaald is dat discriminatie een groter probleem kan veroorzaken dan verwacht. 
+Het kan ervoor zorgen dat bepaalde groepen mensen niet correct worden gedetecteerd, waardoor zij nooit de invloed van de blimp zullen merken. 
+Aangezien het doel is om bewustzijn te creëren bij mensen, is het dus belangrijk om rekening te houden met dit probleem.
+
+Objectdetectie op relevante beelden
+De volgende stap die ik heb gemaakt binnen het project is om zelf te gaan experimenteren met objectdetectie. 
+Ik heb de beslissing gemaakt om te beginnen met het YOLO framework, wat een uitgebreid model is dat al getraind is op het herkennen van simpele objecten. 
+Dit zorgt ervoor dat ik al simpele testen kan uitvoeren, zonder dat ik een model hoef te trainen.
+
+Allereerst hebben we een video gemaakt vanaf de zevende verdieping van het Jakoba Mulderhuis, omdat dit de hoogte is waarop de blimp zal gaan vliegen. 
+Deze video is gemaakt met een hoge kwaliteit, met een aanzicht recht naar beneden. Hierop heb ik objectdetectie toegepast, wat het volgende resultaat gaf:
+
+video: atriumTestVidZoomed.mp4 | Video vanaf zevende verdieping
+
+Zoals op de video te zien worden de meeste personen niet gedetecteerd door het programma. 
+Wat opvalt is dat de personen die zich niet recht onder de camera bevinden en aan het lopen zijn wel gedetecteerd worden.
+
+Door dit resultaat werd het duidelijk dat de detectie veel beter werkt als de camera een lagere hoek heeft. 
+Om dit te testen heb ik een tweede video gemaakt vanaf de derde verdieping. Ook heb ik expres de kwaliteit zo laag mogelijk gezet, namelijk 720p.
+
+video: atriumVerdiepingDrie.mp4 | Video vanaf derde verdieping
+
+Hier is te zien dat elk lopend persoon gedetecteerd kan worden, maar dat de zittende of stilstaande personen nog steeds niet gezien worden door het programma.
+
+
+
+## Complimenten en verbeterpunten
++ Onderzoeken zijn duidelijk
+
+- Meer nadenken over de leeruitkomsten
+
+
+## Onderbouwing leeruitkomst PL
+In deze sprint heb ik op een systematische manier gewerkt door eerst een onderzoek uit te voeren, en op basis hiervan keuzes te maken voor zowel mij als mijn team. 
+Ik neem het initiatief in het maken van plannen en afspraken, en ben ook het contactpunt tussen mijn groepje en de opdrachtgever.
+
+Uit de onderzoeken en het testen van verschillende oplossingen heb ik een duidelijk stappenplan kunnen opzetten voor de volgende sprint.
+## Onderbouwing leeruitkomst O&R
+In deze sprint heb ik planmatig gewerkt door eerst een onderzoek uit te voeren, en deze te realiseren. 
+Op basis van de resultaten heb ik een gewenste vervolgstap kunnen vastleggen, en ook een alternatief als dit niet mogelijk blijkt. Ik heb een framework gebruikt dat bekend is binnen het vakgebied, en ga de volgende sprint alternatieven gebruiken om de optimale oplossing te bepalen.
+
+Mijn ethische analyse over discriminatie heeft mij inzicht gegeven over eventuele problemen die kunnen voorkomen bij het detecteren van personen, en de invloed die dit 
+kan hebben op eindgebruikers. Deze inzichten ga ik de volgende sprint verwerken in mijn product.
+

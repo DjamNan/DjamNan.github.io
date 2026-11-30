@@ -1,0 +1,66 @@
+title: DevLog Sprint 3
+
+Deze sprint verliep anders dan gepland. Naast de voorbereiding op mijn seminar ben ik een periode ziek geweest. 
+Daardoor kon ik minder tijd aan het project besteden en heb ik minder bereikt dan ik vooraf had verwacht.
+
+Een persoonlijk leerdoel dat ik wel heb behaald, is leren solderen. Tijdens de hardwareworkshop heb ik hiermee geoefend. 
+Ik wilde dit al langer leren, dus ik ben blij dat ik deze vaardigheid nu heb kunnen ontwikkelen. 
+photo: SolderedUnicorn.jpg | Oefenbord van een eenhoorn.
+
+## Van ballondetectie naar persoonsdetectie
+Voor Society 5.0 had ik een objectdetectiesysteem gemaakt dat ballonnen kon herkennen. 
+Voor het eindproduct is dit niet voldoende: het systeem moet personen kunnen detecteren. Deze sprint ben ik begonnen met het ombouwen van het bestaande systeem.
+
+Ik heb de code vereenvoudigd, twee scripts samengevoegd en ballongebonden onderdelen verwijderd. 
+Ook ben ik begonnen met het aanpassen van de instellingen voor persoonsdetectie. Daarbij heb ik vooral gekeken naar de instellingen voor 
+Re-Identification (ReID), zodat het systeem personen beter kan blijven herkennen tijdens het volgen.
+
+## Testbeelden voor de detectie
+Om de objectdetectie goed af te stellen, had ik camerabeelden nodig uit het atrium van het Jakoba Mulderhuis. 
+Tijdens het opnemen daarvan viel onze hoofdcamera uit nadat er rook uit kwam. Hierdoor is er enige vertraging ontstaan.
+
+Als tijdelijke oplossing heb ik met mijn telefoon een video opgenomen. Die gebruik ik om verder te werken aan de detectie. 
+Zodra de nieuwe camera beschikbaar is, wil ik de testbeelden vervangen door opnames met de camera die we voor het eindproduct gaan gebruiken.
+
+video: tracking_output.mp4 | Huidige objectdetectie van personen
+
+## Uitval van de ESP-CAM
+Tijdens het testen heb ik per ongeluk een ESP-CAM doorgebrand. Ik had een 19V-laptopoplader aangesloten op de voeding en ging ervan uit dat de voeding bescherming 
+had tegen een te hoge spanning. Dat bleek niet voldoende om de ESP-CAM te beschermen.
+
+photo: BlownESP.jpg | ESP-CAM met doorgebrande chips
+
+Dit was een belangrijk leermoment. Ik heb geleerd om niet zomaar aan te nemen dat een voeding of ander onderdeel bescherming biedt. V
+oortaan controleer ik eerst of de spanning, polariteit en aansluiting geschikt zijn voor het onderdeel. Ook test ik de voeding voordat ik gevoelige hardware aansluit.
+
+## Aandachtspunten voor de volgende sprint
+In de volgende sprint wil ik verder werken aan de persoonsdetectie en de instellingen van ReID. Zodra de nieuwe camera beschikbaar is, kan ik het systeem testen met beelden die beter aansluiten op de uiteindelijke situatie.
+
+Daarnaast wil ik onderzoeken hoe we met meer dark patterns het gedrag van mensen kunnen beïnvloeden. 
+Daarbij is het belangrijk dat de manier waarop het systeem mensen stuurt past bij het doel van Eye in the Sky: bewustzijn creëren over de invloed van surveillance.
+
+### Complimenten en verbeterpunten
++ Goede resultaten ondanks moeilijk project.
+
+- Probeer meer dark patterns te implementeren.
+
+- Focus op het beïnvloeden van het gedrag van de mensen in het atrium, om het effect van de provocatype te benadrukken,
+
+## Onderbouwing leeruitkomst PL
+Deze sprint heb ik gewerkt aan mijn persoonlijke ontwikkeling door tijdens de hardwareworkshop te leren solderen. Dit was een leerdoel dat ik zelf had gekozen en 
+dat ik al langere tijd wilde oppakken.
+
+Ook heb ik geprobeerd mijn projectwerk aan te passen aan de omstandigheden. Door mijn voorbereiding op het seminar en mijn ziekte heb ik minder kunnen doen dan gepland. 
+Toch heb ik een begin gemaakt met het ombouwen van het bestaande systeem naar persoonsdetectie. Toen de hoofdcamera uitviel, heb ik tijdelijk een video met mijn telefoon 
+opgenomen, zodat ik verder kon met het afstellen van de detectie. Dit heeft mij laten zien hoe belangrijk het is om alternatieven achter de hand te hebben wanneer 
+onderdelen van een project niet beschikbaar zijn.
+
+## Onderbouwing leeruitkomst O&R
+Deze sprint heb ik een eerste stap gezet richting de technische uitwerking van het eindproduct. Het systeem dat voor Society 5.0 ballonnen herkende, sluit niet aan op 
+het uiteindelijke doel. Daarom heb ik de code vereenvoudigd, twee scripts samengevoegd en onderdelen verwijderd die specifiek voor ballonnen waren bedoeld. 
+Ook ben ik begonnen met het afstellen van de instellingen voor persoonsdetectie en ReID.
+
+De testbeelden uit het atrium waren nodig om de werking van de detectie te kunnen beoordelen. Toen de hoofdcamera uitviel, heb ik een tijdelijke video met mijn telefoon 
+gebruikt. Deze oplossing maakt het mogelijk om voorlopig door te werken, maar de resultaten moeten later opnieuw worden getest met de nieuwe camera. 
+Zo kan ik beoordelen hoe goed het systeem werkt onder omstandigheden die beter overeenkomen met de demonstratie.
+
